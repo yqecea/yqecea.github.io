@@ -17,6 +17,8 @@
 - vertex-design-system: industrial design system on Geist tokens, 69 components, zero-dependency CSS build. https://github.com/yqecea/vertex-design-system
 - repo-10x: planning-first agent skill for deep repository transformation. https://github.com/yqecea/repo-10x
 
+- harness-kit: architecture patterns for running parallel AI coding agents without slop. Verification gates, outer/inner loops, merge economics. https://github.com/yqecea/harness-kit
+
 ## Upstream contributions
 
 - Leonxlnx/tastecode: 12 commits merged into upstream main (PR #1211, #1171, UI error-visibility fix). https://github.com/Leonxlnx/tastecode
