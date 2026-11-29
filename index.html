@@ -83,6 +83,59 @@
     <li><a href="https://github.com/yqecea/repo-10x">repo-10x</a> <span class="note">- planning-first agent skill for deep repository transformation</span></li>
   </ul>
 
+
+  <h2>OSS ledger (live)</h2>
+  <p class="note" id="oss-summary">Loading live counts from the GitHub API...</p>
+  <ul id="oss-merged"></ul>
+  <ul id="oss-open"></ul>
+  <script>
+  (async () => {
+    const PRIVATE = ["oysana/", "OyNote", "AiPay", "TimeBuilding", "VentControl", "MIS"];
+    const priv = (repo) => PRIVATE.some(p => repo.includes(p));
+    try {
+      let items = [];
+      for (const page of [1, 2, 3]) {
+        const r = await fetch(`https://api.github.com/search/issues?q=author:yqecea+type:pr+-user:yqecea+sort:created-desc&per_page=100&page=${page}`);
+        if (!r.ok) break;
+        const d = await r.json();
+        items = items.concat(d.items || []);
+        if ((d.items || []).length < 100) break;
+      }
+      const seen = new Map();
+      for (const it of items) {
+        const repo = it.repository_url.replace("https://api.github.com/repos/", "");
+        if (!priv(repo)) seen.set(repo + "#" + it.number, { repo, n: it.number, url: it.html_url, state: it.state });
+      }
+      const entries = [...seen.values()];
+      const mergedChecks = await Promise.all(entries.slice(0, 60).map(async e => {
+        if (e.state === "open") return { ...e, merged: false };
+        try {
+          const r = await fetch(`https://api.github.com/repos/${e.repo}/pulls/${e.n}`);
+          const d = await r.json();
+          return { ...e, merged: !!d.merged };
+        } catch { return { ...e, merged: false }; }
+      }));
+      const merged = mergedChecks.filter(e => e.merged);
+      const open = mergedChecks.filter(e => e.state === "open");
+      const repos = new Set(entries.map(e => e.repo));
+      document.getElementById("oss-summary").textContent =
+        `${merged.length} merged · ${open.length} open · ${repos.size} repositories. Every row verifiable on GitHub.`;
+      const render = (list, el, label) => {
+        const ul = document.getElementById(el);
+        for (const e of list.slice(0, 15)) {
+          const li = document.createElement("li");
+          li.innerHTML = `<a href="${e.url}">${e.repo}#${e.n}</a> <span class="note">${label}</span>`;
+          ul.appendChild(li);
+        }
+      };
+      render(merged, "oss-merged", "merged");
+      render(open, "oss-open", "open");
+    } catch (err) {
+      document.getElementById("oss-summary").textContent = "Live ledger temporarily unavailable; see github.com/yqecea for the static version.";
+    }
+  })();
+  </script>
+
   <h2>Upstream</h2>
   <ul>
     <li><a href="https://github.com/Leonxlnx/tastecode">Leonxlnx/tastecode</a> <span class="note">- 12 commits merged into main (PR #1211, #1171, UI error fix)</span></li>
