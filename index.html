@@ -93,32 +93,27 @@
   (async () => {
     const PRIVATE = ["oysana/", "OyNote", "AiPay", "TimeBuilding", "VentControl", "MIS"];
     const priv = (repo) => PRIVATE.some(p => repo.includes(p));
-    try {
+    async function search(state) {
       let items = [];
-      for (const page of [1, 2, 3]) {
-        const r = await fetch(`https://api.github.com/search/issues?q=author:yqecea+type:pr+-user:yqecea+sort:created-desc&per_page=100&page=${page}`);
+      for (const page of [1, 2]) {
+        const q = `author:yqecea+type:pr+-user:yqecea+${state}+sort:created-desc`;
+        const r = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=100&page=${page}`);
         if (!r.ok) break;
         const d = await r.json();
         items = items.concat(d.items || []);
         if ((d.items || []).length < 100) break;
       }
-      const seen = new Map();
-      for (const it of items) {
-        const repo = it.repository_url.replace("https://api.github.com/repos/", "");
-        if (!priv(repo)) seen.set(repo + "#" + it.number, { repo, n: it.number, url: it.html_url, state: it.state });
-      }
-      const entries = [...seen.values()];
-      const mergedChecks = await Promise.all(entries.slice(0, 60).map(async e => {
-        if (e.state === "open") return { ...e, merged: false };
-        try {
-          const r = await fetch(`https://api.github.com/repos/${e.repo}/pulls/${e.n}`);
-          const d = await r.json();
-          return { ...e, merged: !!d.merged };
-        } catch { return { ...e, merged: false }; }
-      }));
-      const merged = mergedChecks.filter(e => e.merged);
-      const open = mergedChecks.filter(e => e.state === "open");
-      const repos = new Set(entries.map(e => e.repo));
+      return items;
+    }
+    try {
+      const [mergedItems, openItems] = await Promise.all([search("is:merged"), search("is:open")]);
+      const norm = (it) => ({
+        repo: it.repository_url.replace("https://api.github.com/repos/", ""),
+        n: it.number, url: it.html_url,
+      });
+      const merged = mergedItems.map(norm).filter(e => !priv(e.repo));
+      const open = openItems.map(norm).filter(e => !priv(e.repo));
+      const repos = new Set([...merged, ...open].map(e => e.repo));
       document.getElementById("oss-summary").textContent =
         `${merged.length} merged · ${open.length} open · ${repos.size} repositories. Every row verifiable on GitHub.`;
       const render = (list, el, label) => {
