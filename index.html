@@ -91,31 +91,14 @@
   <ul id="oss-open"></ul>
   <script>
   (async () => {
-    const PRIVATE = ["oysana/", "OyNote", "AiPay", "TimeBuilding", "VentControl", "MIS"];
-    const priv = (repo) => PRIVATE.some(p => repo.includes(p));
-    async function search(state) {
-      let items = [];
-      for (const page of [1, 2]) {
-        const q = `author:yqecea+type:pr+-user:yqecea+${state}+sort:created-desc`;
-        const r = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=100&page=${page}`);
-        if (!r.ok) break;
-        const d = await r.json();
-        items = items.concat(d.items || []);
-        if ((d.items || []).length < 100) break;
-      }
-      return items;
-    }
+    // The ledger is generated offline from the GitHub API with per-PR merge-state
+    // verification and committed to this repo. Accurate counts without spending
+    // the visitor's unauthenticated rate-limit budget.
     try {
-      const [mergedItems, openItems] = await Promise.all([search("is:merged"), search("is:open")]);
-      const norm = (it) => ({
-        repo: it.repository_url.replace("https://api.github.com/repos/", ""),
-        n: it.number, url: it.html_url,
-      });
-      const merged = mergedItems.map(norm).filter(e => !priv(e.repo));
-      const open = openItems.map(norm).filter(e => !priv(e.repo));
-      const repos = new Set([...merged, ...open].map(e => e.repo));
+      const r = await fetch("assets/oss-ledger.json");
+      const d = await r.json();
       document.getElementById("oss-summary").textContent =
-        `${merged.length} merged · ${open.length} open · ${repos.size} repositories. Every row verifiable on GitHub.`;
+        `${d.merged.length} merged · ${d.open.length} open · ${d.repos} repositories. Verified against the GitHub API, updated ${d.updated}.`;
       const render = (list, el, label) => {
         const ul = document.getElementById(el);
         for (const e of list.slice(0, 15)) {
@@ -124,10 +107,10 @@
           ul.appendChild(li);
         }
       };
-      render(merged, "oss-merged", "merged");
-      render(open, "oss-open", "open");
+      render(d.merged, "oss-merged", "merged");
+      render(d.open, "oss-open", "open");
     } catch (err) {
-      document.getElementById("oss-summary").textContent = "Live ledger temporarily unavailable; see github.com/yqecea for the static version.";
+      document.getElementById("oss-summary").textContent = "Ledger temporarily unavailable; see github.com/yqecea for the static version.";
     }
   })();
   </script>
