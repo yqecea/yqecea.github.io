@@ -20,3 +20,14 @@
 ## Upstream contributions
 
 - Leonxlnx/tastecode: 12 commits merged into upstream main (PR #1211, #1171, UI error-visibility fix). https://github.com/Leonxlnx/tastecode
+
+## Live proof-of-work
+
+- OSS ledger: auto-generated honest table of merged and open PRs across external repositories, on the GitHub profile README (https://github.com/yqecea) and rendered live client-side at https://yqecea.github.io/
+- build-log: daily public proof-of-work journal with verifiable links. https://github.com/yqecea/build-log
+- Open PRs in flight across repositories including vercel/ai, langchain-ai/langchainjs, storybookjs/storybook, huggingface/huggingface.js, microsoft/PyRIT, aws/bedrock-agentcore-sdk-python, strands-agents/harness-sdk, comet-ml/opik, openlit/openlit, mcp-use/mcp-use.
+
+## Working method
+
+- Outer-loop/inner-loop agent orchestration with verification gates: red-green proof (regression test fails on base, passes after fix), native toolchain only, fresh-context adversarial review.
+- No typo-only, README-only, or formatting PRs. Defect fixes with reproductions.
