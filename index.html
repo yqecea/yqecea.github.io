@@ -1,131 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yusuf Kabiden (yqecea) - AI &amp; Design Engineer</title>
-<meta name="description" content="Yusuf Kabiden (yqecea) is a 16 y.o. AI & Design Engineer in Astana. Autonomous multi-agent systems and product UI.">
-<link rel="canonical" href="https://yqecea.github.io/">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Yusuf Kabiden (yqecea)">
-<meta property="og:description" content="16 y.o. AI &amp; Design Engineer in Astana. Multi-agent systems and product UI.">
-<meta property="og:url" content="https://yqecea.github.io/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Yusuf Kabiden",
-  "alternateName": "yqecea",
-  "jobTitle": "AI & Design Engineer",
-  "description": "16 y.o. AI & Design Engineer. Autonomous multi-agent setups (Hermes + Claude Code / Codex / Antigravity) and product UI (Next.js / React / TypeScript).",
-  "address": { "@type": "PostalAddress", "addressLocality": "Astana", "addressCountry": "KZ" },
-  "email": "mailto:yqecea@gmail.com",
-  "url": "https://yqecea.github.io/",
-  "sameAs": [
-    "https://github.com/yqecea",
-    "https://yqecea-portfolio.web.app"
-  ],
-  "knowsAbout": [
-    "Multi-agent systems",
-    "LLM orchestration",
-    "Design engineering",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Flutter"
-  ]
-}
-</script>
-<style>
-  :root { --ink: #111; --mute: #666; --line: #e5e5e5; --accent: #0a66ff; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font: 15px/1.6 -apple-system, "SF Mono", ui-monospace, Menlo, monospace; color: var(--ink); background: #fafafa; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
-  header { border-bottom: 1px solid var(--ink); padding-bottom: 24px; margin-bottom: 40px; }
-  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
-  .alias { color: var(--mute); font-size: 14px; }
-  .sub { margin-top: 8px; font-size: 15px; }
-  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--mute); margin: 36px 0 12px; }
-  ul { list-style: none; }
-  li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-  a:hover { color: var(--accent); border-color: var(--accent); }
-  .note { color: var(--mute); font-size: 13px; }
-  footer { margin-top: 48px; color: var(--mute); font-size: 13px; }
-  footer a { margin-right: 16px; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #eee; --mute: #999; --line: #333; --accent: #6ea8ff; }
-    body { background: #0c0c0c; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yusuf Kabiden — Founder, Design Engineer &amp; AI Engineer</title>
+  <meta name="description" content="Founder, Design Engineer &amp; AI Engineer at Oysana in Astana. Building product interfaces, design systems, and measurable AI agents, MCP tools, and evals.">
+  <link rel="canonical" href="https://oysana-web.vercel.app/about/yusuf">
+  <style>
+    :root { --bg: #fafafa; --fg: #111111; --muted: #555555; --line: #e4e4e7; --card: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0a0a0b; --fg: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --card: #121214; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    h1 { font-size: 32px; line-height: 1.15; margin: 8px 0 6px; letter-spacing: -0.02em; }
+    .role { font-size: 17px; font-weight: 500; color: var(--fg); margin: 0 0 14px; }
+    .lead { font-size: 16px; color: var(--muted); margin: 0 0 22px; max-width: 65ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .links a, a { color: var(--fg); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .links a:hover, a:hover { opacity: 0.72; }
+    h2 { font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 34px 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-weight: 600; font-size: 15px; }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    ul.clean li strong { color: var(--fg); }
+    footer { margin-top: 44px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+  <main>
+    <div class="kicker">Oysana Studio · Astana, Kazakhstan</div>
     <h1>Yusuf Kabiden</h1>
-    <div class="alias">yqecea</div>
-    <p class="sub">16 y.o. AI &amp; Design Engineer in Astana. I run autonomous multi-agent setups and ship product UI.</p>
-  </header>
+    <p class="role">Founder, Design Engineer &amp; AI Engineer at <a href="https://oysana-web.vercel.app">Oysana</a></p>
+    <p class="lead">I build high-craft product interfaces and measurable AI systems—combining React and zero-dependency design systems with LangGraph agents, MCP servers, guardrails, and reproducible evals.</p>
+    <nav class="links" aria-label="Primary links">
+      <a href="https://github.com/yqecea">GitHub</a>
+      <a href="https://oysana-web.vercel.app/about/yusuf">Oysana Profile</a>
+      <a href="https://x.com/yqecwa">X</a>
+      <a href="https://www.linkedin.com/in/yqecea">LinkedIn</a>
+      <a href="https://t.me/Shinro0000">Telegram</a>
+      <a href="mailto:yqecea@gmail.com">yqecea@gmail.com</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
 
-  <h2>Focus</h2>
-  <ul>
-    <li>Multi-agent systems: orchestration across Hermes, Claude Code, Devin, OpenCode, Antigravity, Codex. Role routing, verification gates, proof-of-work ledgers.</li>
-    <li>Product UI and design engineering: React, Next.js, TypeScript, Flutter, Playwright.</li>
-  </ul>
+    <h2>Selected AI Systems</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <a class="card-title" href="https://github.com/yqecea/nimbus-support-agent">nimbus-support-agent</a>
+          <span class="badge">4/24 -> 24/24 evals</span>
+        </div>
+        <p>LangGraph support agent with heading-aware BM25 RAG, SQLite tools, checkpointer memory, and interrupt() HITL. Backed by 31 offline tests.</p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <a class="card-title" href="https://github.com/yqecea/repo-lens-mcp">repo-lens-mcp</a>
+          <span class="badge">v0.1.0 · 65 tests</span>
+        </div>
+        <p>Read-only TypeScript MCP server with realpath root jailing, allowlisted git calls, 32 KiB cap, and 9 security review findings resolved.</p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <a class="card-title" href="https://github.com/yqecea/guardrail-lab">guardrail-lab</a>
+          <span class="badge">15/15 -> 0/15 attacks</span>
+        </div>
+        <p>Reproducible OWASP LLM Top 10 defense lab across input, RAG, tool, URL/SSRF, SQL, and output layers with 111 offline pytest checks.</p>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <a class="card-title" href="https://github.com/yqecea/model-routing-benchmark">model-routing-benchmark</a>
+          <span class="badge">60 runs · 5.01x</span>
+        </div>
+        <p>Role-based LLM routing benchmark across 17 task suites using hidden oracles and a blind judge.</p>
+      </article>
+    </div>
 
-  <h2>Shipped tools</h2>
-  <ul>
-    <li><a href="https://github.com/yqecea/skill-doctor">skill-doctor</a> <span class="note">- zero-dependency linter for agent skill directories (.claude, .agents, .pi, .codex, .gemini, .opencode)</span></li>
-    <li><a href="https://yqecea.github.io/sessionlens/">sessionlens</a> <span class="note">- live: browser-only agent trace and token-cost debugger for Claude Code, Codex, Hermes transcripts (<a href="https://github.com/yqecea/sessionlens">source</a>)</span></li>
-    <li><a href="https://github.com/yqecea/gem-swarm">gem-swarm</a> <span class="note">- multi-agent orchestration extension for Gemini CLI, 20 specialist agents</span></li>
-    <li><a href="https://github.com/yqecea/vertex-design-system">vertex-design-system</a> <span class="note">- industrial design system on Geist tokens, 69 components (<a href="https://yqecea.github.io/vertex/examples/landing.html">live demo</a>)</span></li>
-    <li><a href="https://github.com/yqecea/harness-kit">harness-kit</a> <span class="note">- architecture patterns for verified multi-agent work: verification gates, merge economics, proof-of-work ledgers</span></li>
-    <li><a href="https://github.com/yqecea/repo-10x">repo-10x</a> <span class="note">- planning-first agent skill for deep repository transformation</span></li>
-  </ul>
+    <h2>Design Engineering &amp; Product Interfaces</h2>
+    <ul class="clean">
+      <li><strong><a href="https://yqecea.github.io/sessionlens/">SessionLens</a> (<a href="https://github.com/yqecea/sessionlens">source</a>)</strong> — Browser-only trace and token-cost debugger for Claude Code, Codex CLI, and Hermes.</li>
+      <li><strong><a href="https://yqecea.github.io/vertex/examples/landing.html">Vertex Design System</a> (<a href="https://github.com/yqecea/vertex-design-system">source</a>)</strong> — Industrial design system on Geist tokens with 69 components in zero-dependency CSS.</li>
+      <li><strong>AiPay (PayLab)</strong> — Frontend &amp; Design Engineer (2026–present): merchant cabinet onboarding in React &amp; TypeScript; leading frontend refactor.</li>
+      <li><strong>Oysana Studio Products</strong> — <strong>TimeBuilding</strong> (complete React 19 + TypeScript + Leaflet frontend), <strong>VentControl</strong> (Next.js, React, Playwright E2E), <strong><a href="https://github.com/oysana/oyvoice">OyVoice</a></strong> (storefront Lighthouse 100/97/96/100 for closed-beta Rust dictation app), and <strong><a href="https://github.com/oysana/oymessage-hermes-plugin">OyMessage</a></strong> (agent chat prototype + open-source Hermes plugin).</li>
+    </ul>
 
-
-  <h2>OSS ledger (live)</h2>
-  <p class="note" id="oss-summary">Loading live counts from the GitHub API...</p>
-  <ul id="oss-merged"></ul>
-  <ul id="oss-open"></ul>
-  <script>
-  (async () => {
-    // The ledger is generated offline from the GitHub API with per-PR merge-state
-    // verification and committed to this repo. Accurate counts without spending
-    // the visitor's unauthenticated rate-limit budget.
-    try {
-      const r = await fetch("assets/oss-ledger.json");
-      const d = await r.json();
-      document.getElementById("oss-summary").textContent =
-        `${d.merged.length} merged · ${d.open.length} open · ${d.repos} repositories. Verified against the GitHub API, updated ${d.updated}.`;
-      const render = (list, el, label) => {
-        const ul = document.getElementById(el);
-        for (const e of list.slice(0, 15)) {
-          const li = document.createElement("li");
-          li.innerHTML = `<a href="${e.url}">${e.repo}#${e.n}</a> <span class="note">${label}</span>`;
-          ul.appendChild(li);
-        }
-      };
-      render(d.merged, "oss-merged", "merged");
-      render(d.open, "oss-open", "open");
-    } catch (err) {
-      document.getElementById("oss-summary").textContent = "Ledger temporarily unavailable; see github.com/yqecea for the static version.";
-    }
-  })();
-  </script>
-
-  <h2>Upstream</h2>
-  <ul>
-    <li><a href="https://github.com/Leonxlnx/tastecode">Leonxlnx/tastecode</a> <span class="note">- 12 commits merged into main (PR #1211, #1171, UI error fix)</span></li>
-  </ul>
-
-  <footer>
-    <a href="https://github.com/yqecea">github</a>
-    <a href="https://yqecea-portfolio.web.app">portfolio</a>
-    <a href="mailto:yqecea@gmail.com">email</a>
-    <a href="https://yqecea.github.io/llms.txt">llms.txt</a>
-  </footer>
-</div>
+    <footer>
+      <span>Astana, Kazakhstan (UTC+5)</span>
+      <span><a href="mailto:yqecea@gmail.com">yqecea@gmail.com</a> · <a href="https://t.me/Shinro0000">@Shinro0000</a></span>
+    </footer>
+  </main>
 </body>
 </html>
