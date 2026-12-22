@@ -1,34 +1,13 @@
 # Yusuf Kabiden (yqecea)
 
-> Founder, Design Engineer & AI Engineer at Oysana (Astana, Kazakhstan, UTC+5). Building high-craft product interfaces, zero-dependency design systems, and measurable AI systems (LangGraph agents, MCP servers, OWASP LLM Top 10 guardrails, and reproducible evaluation harnesses).
+> Makes interfaces and AI tools. Founder of OySana, a small studio in Astana.
 
-## Canonical Links
-- GitHub: https://github.com/yqecea
-- Oysana Profile (RU): https://oysana-web.vercel.app/about/yusuf
-- Oysana Profile (EN): https://oysana-web.vercel.app/en/about/yusuf
-- Oysana Studio: https://oysana-web.vercel.app
-- LinkedIn: https://www.linkedin.com/in/yqecea
-- X: https://x.com/yqecwa
-- Telegram: https://t.me/Shinro0000
-- Email: mailto:yqecea@gmail.com
+- [Page in English](https://oysana-web.vercel.app/en/yqecea)
+- [Page in Russian](https://oysana-web.vercel.app/yqecea)
+- [OySana projects](https://oysana-web.vercel.app/llms.txt)
+- [GitHub profile with every project](https://github.com/yqecea)
 
-## Flagship AI Systems
-- [nimbus-support-agent](https://github.com/yqecea/nimbus-support-agent): Python LangGraph support agent with BM25 RAG (12 docs, 51 sections), SQLite tools, checkpointer memory, and `interrupt()` HITL. 24-case eval harness improved from 4/24 naive baseline to 24/24 end-to-end (31 offline tests).
-- [repo-lens-mcp](https://github.com/yqecea/repo-lens-mcp): Read-only TypeScript MCP server (v0.1.0) with 4 tools, realpath root jail, allowlisted git calls, 32 KiB output budget, and 65 Vitest tests (9 review findings resolved before release).
-- [guardrail-lab](https://github.com/yqecea/guardrail-lab): Reproducible OWASP LLM Top 10 defense lab (15 cases, 111 offline tests; scripted attack success reduced from 15/15 to 0/15; live gemini-2.5-flash reduced from 25/45 to 0/45).
-- [model-routing-benchmark](https://github.com/yqecea/model-routing-benchmark): Role-based LLM benchmark CLI with hidden oracles and blind judge (17 task suites, 60 graded runs, 5.01x long-batch speed-up).
+## Hosted here
 
-## Design Engineering & Product Work
-- [sessionlens](https://yqecea.github.io/sessionlens/): Browser-only trace and token-cost debugger for Claude Code, Codex CLI, and Hermes ([source](https://github.com/yqecea/sessionlens)).
-- [vertex-design-system](https://yqecea.github.io/vertex/examples/landing.html): Industrial design system on Geist tokens with 69 components in zero-dependency CSS ([source](https://github.com/yqecea/vertex-design-system)).
-- AiPay (PayLab): Frontend / Design Engineer (2026–present) — merchant cabinet onboarding in React & TypeScript; leading frontend refactor.
-- Oysana Products: TimeBuilding (complete frontend in React 19, TypeScript, Leaflet), VentControl (Next.js, React, Playwright E2E), OyVoice ([public storefront](https://github.com/oysana/oyvoice) with local Lighthouse 100/97/96/100 for closed-beta Rust dictation app), OyMessage (agent chat prototype + [open-source Hermes plugin](https://github.com/oysana/oymessage-hermes-plugin)).
-
-## Open Source & Credentials
-- 19 merged external PRs: Leonxlnx/tastecode (4), strands-agents/harness-sdk (1), openlit/openlit (#2029), Elric412/Detent (8), Elric412/Detent-Legacy (4), jiti-demo-mvp (1).
-- Selected active PRs: langchain-ai/langgraphjs #3611, langchain-ai/langchainjs #12565, PrimeIntellect-ai/verifiers #3259, comet-ml/opik #9863, openlit/openlit #2310 & #2311.
-- Education: Astana IT University College (Software Engineering, 2025–present); nFactorial School (Data Science & Python, Jun–Sep 2025); TUMO Astana; RFMSH.
-- Certifications: Claude Academy — Claude Code in action (https://academy.claude.com/verify/87ae0b01291e05a43f23576e4f30b92d); Skills Enbek — Architecture of Intelligent Bots (#000001417433-17122026).
-
-## Engineering Methodology
-Specification- and verification-driven delivery: Yusuf defines system architecture, product direction, UI tokens, and acceptance criteria, orchestrates AI coding agents for implementation, and verifies behavior via unit/E2E tests, security reviews, and reproducible eval suites.
+- [SessionLens](https://yqecea.github.io/sessionlens/): shows step by step what an AI agent did and how many tokens it used
+- [Vertex](https://yqecea.github.io/vertex/examples/landing.html): a set of interface parts in plain CSS
