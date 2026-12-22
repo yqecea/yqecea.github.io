@@ -9,5 +9,5 @@
 
 ## Hosted here
 
-- [SessionLens](https://yqecea.github.io/sessionlens/): shows step by step what an AI agent did and how many tokens it used
+- [SessionLens](https://yqecea.github.io/sessionlens/): shows step by step what an AI assistant did and what it cost
 - [Vertex](https://yqecea.github.io/vertex/examples/landing.html): a set of interface parts in plain CSS
