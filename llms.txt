@@ -1,12 +1,13 @@
 # Yusuf Kabiden (yqecea)
 
-> Founder, Design Engineer & AI Engineer at Oysana (Astana, Kazakhstan, UTC+5). Building high-craft product interfaces, zero-dependency design systems, and measurable AI systems (LangGraph agents, MCP servers, OWASP LLM Top 10 guardrails, and reproducible evaluation harnesses).
+> Co-founder, Design Engineer & AI Engineer at Oysana (Astana, Kazakhstan, UTC+5). Building high-craft product interfaces, zero-dependency design systems, and measurable AI systems (LangGraph agents, MCP servers, OWASP LLM Top 10 guardrails, and reproducible evaluation harnesses).
 
 ## Canonical Links
+- Résumé: https://yqecea.github.io/resume.pdf
 - GitHub: https://github.com/yqecea
-- Oysana Profile (RU): https://oysana-web.vercel.app/about/yusuf
-- Oysana Profile (EN): https://oysana-web.vercel.app/en/about/yusuf
-- Oysana Studio: https://oysana-web.vercel.app
+- Oysana Profile (RU): https://oysana.com/about/yusuf
+- Oysana Profile (EN): https://oysana.com/en/about/yusuf
+- Oysana Studio: https://oysana.com
 - LinkedIn: https://www.linkedin.com/in/yqecea
 - X: https://x.com/yqecwa
 - Telegram: https://t.me/Shinro0000
